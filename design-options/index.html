@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Homepage design options — Covenant Hymnal</title>
+<meta name="description" content="Three homepage designs for the Covenant Hymnal committee to review. The live site is unchanged.">
+<link rel="icon" href="../assets/hymnal-seal-2.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+  :root { color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f7f5f1;
+    color: #1b1916;
+    font-family: "Source Sans 3", "Segoe UI", sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  main { width: min(820px, 100%); margin: 0 auto; padding: 64px 24px 80px; }
+  .eyebrow {
+    margin: 0 0 12px;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #6a5018;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(40px, 6vw, 60px);
+    line-height: 0.98;
+  }
+  .lede { margin: 0 0 36px; max-width: 62ch; color: #3f3a34; }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .choice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 22px 22px 20px;
+    background: #fffdf9;
+    border: 1px solid #e4dfd6;
+    text-decoration: none;
+    color: inherit;
+  }
+  .choice:hover { border-color: #6a5018; }
+  .n {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 32px;
+    line-height: 1;
+    color: #6a5018;
+  }
+  .name { display: block; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .desc { display: block; color: #3f3a34; font-size: 16.5px; line-height: 1.5; }
+  .current { margin: 28px 0 0; }
+  .current a { color: #6a5018; }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid #1b1916; outline-offset: 3px; }
+  @media (max-width: 520px) {
+    main { padding-top: 36px; }
+    .choice { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Covenant Presbyterian Church · Nashville</p>
+  <h1>Homepage design options</h1>
+  <p class="lede">Three ways the homepage could look, for the hymnal committee to review. The live site is unchanged. Each option keeps the same words, navigation, and links. About, The Hymns, Order, and the other sections open the current site, including hymn search and browse. Hymn of the Month follows the same five-year cycle.</p>
+  <ol>
+    <li>
+      <a class="choice" href="option-1.html">
+        <span class="n">1</span>
+        <span>
+          <span class="name">Clean and minimal</span>
+          <span class="desc">Wide margins and refined type on warm paper, composed like a printed hymnal title page.</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="choice" href="option-2.html">
+        <span class="n">2</span>
+        <span>
+          <span class="name">Bold editorial</span>
+          <span class="desc">Oversized type, a deep navy field, and gold used with the confidence of a magazine cover.</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="choice" href="option-3.html">
+        <span class="n">3</span>
+        <span>
+          <span class="name">Warm and elegant</span>
+          <span class="desc">Ivory, burgundy, and gold, with the main sections set as cards that lift slightly on hover.</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+  <p class="current"><a href="../preview/index.html">View the current homepage</a></p>
+</main>
+</body>
+</html>
