@@ -21,7 +21,7 @@
     font-size: 18px;
     line-height: 1.55;
   }
-  main { width: min(820px, 100%); margin: 0 auto; padding: 64px 24px 80px; }
+  main { width: min(920px, 100%); margin: 0 auto; padding: 48px 24px 80px; }
   .eyebrow {
     margin: 0 0 12px;
     font-size: 13px;
@@ -36,35 +36,79 @@
     font-size: clamp(40px, 6vw, 60px);
     line-height: 0.98;
   }
-  .lede { margin: 0 0 36px; max-width: 62ch; color: #3f3a34; }
-  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-  .choice {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 18px;
-    align-items: start;
-    padding: 22px 22px 20px;
+  .lede { margin: 0 0 20px; max-width: 62ch; color: #3f3a34; }
+  .how {
+    margin: 0 0 36px;
+    padding: 16px 18px;
     background: #fffdf9;
     border: 1px solid #e4dfd6;
-    text-decoration: none;
-    color: inherit;
+    color: #3f3a34;
+    font-size: 16px;
   }
-  .choice:hover { border-color: #6a5018; }
+  .how code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    background: #f3efe4;
+    padding: 1px 5px;
+  }
+  .options { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
+  .card {
+    background: #fffdf9;
+    border: 1px solid #e4dfd6;
+    padding: 18px;
+  }
+  .card-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 14px; }
   .n {
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 32px;
     line-height: 1;
     color: #6a5018;
   }
-  .name { display: block; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .name { display: block; font-size: 22px; font-weight: 600; margin-bottom: 4px; }
   .desc { display: block; color: #3f3a34; font-size: 16.5px; line-height: 1.5; }
-  .current { margin: 28px 0 0; }
+  .shots {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(120px, 0.55fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .shots figure { margin: 0; }
+  .shots img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #e4dfd6;
+    background: #eee;
+  }
+  .shots figcaption {
+    margin-top: 6px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6a5018;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    text-decoration: none;
+    border: 1px solid #6a5018;
+    color: #6a5018;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .actions a.primary { background: #6a5018; color: #fffdf9; }
+  .actions a:hover { background: #f3efe4; }
+  .actions a.primary:hover { background: #5a4310; color: #fffdf9; }
+  .current { margin: 32px 0 0; }
   .current a { color: #6a5018; }
   :focus { outline: none; }
   :focus-visible { outline: 2px solid #1b1916; outline-offset: 3px; }
-  @media (max-width: 520px) {
-    main { padding-top: 36px; }
-    .choice { grid-template-columns: 1fr; gap: 6px; }
+  @media (max-width: 640px) {
+    .shots { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -72,37 +116,83 @@
 <main>
   <p class="eyebrow">Covenant Presbyterian Church · Nashville</p>
   <h1>Homepage design options</h1>
-  <p class="lede">Three ways the homepage could look, for the hymnal committee to review. The live site is unchanged. Each option keeps the same words, navigation, and links. About, The Hymns, Order, and the other sections open the current site, including hymn search and browse. Hymn of the Month follows the same five-year cycle.</p>
-  <ol>
-    <li>
-      <a class="choice" href="option-1.html">
+  <p class="lede">Three ways the homepage could look, for the hymnal committee to review. The live site is unchanged. Each option keeps the same words, navigation, and links. About, The Hymns, Order, and the other sections open the current site, including hymn search and browse.</p>
+  <p class="how">GitHub’s file viewer will not run these pages. Use the <strong>Open in browser</strong> link under each option (works from this pull request), or from the repo root run <code>python3 -m http.server 8765</code> and open <code>http://127.0.0.1:8765/design-options/</code>.</p>
+  <ol class="options">
+    <li class="card">
+      <div class="card-head">
         <span class="n">1</span>
         <span>
           <span class="name">Clean and minimal</span>
           <span class="desc">Wide margins and refined type on warm paper, composed like a printed hymnal title page.</span>
         </span>
-      </a>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="screenshots/option_1_clean_minimal_desktop.jpg" alt="Option 1 at desktop width" width="1440" height="900">
+          <figcaption>Desktop · about 1440 wide</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/option_1_clean_minimal_mobile.jpg" alt="Option 1 at mobile width" width="390" height="844">
+          <figcaption>Mobile · about 390 wide</figcaption>
+        </figure>
+      </div>
+      <div class="actions">
+        <a class="primary" href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/samuelmetzger/covenanthymnal/cursor/homepage-design-options-0eff/design-options/option-1.html">Open in browser</a>
+        <a href="option-1.html">Open local HTML</a>
+        <a href="screenshots/option_1_clean_minimal_desktop_full.jpg">Full-page screenshot</a>
+      </div>
     </li>
-    <li>
-      <a class="choice" href="option-2.html">
+    <li class="card">
+      <div class="card-head">
         <span class="n">2</span>
         <span>
           <span class="name">Bold editorial</span>
           <span class="desc">Oversized type, a deep navy field, and gold used with the confidence of a magazine cover.</span>
         </span>
-      </a>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="screenshots/option_2_bold_editorial_desktop.jpg" alt="Option 2 at desktop width" width="1440" height="900">
+          <figcaption>Desktop · about 1440 wide</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/option_2_bold_editorial_mobile.jpg" alt="Option 2 at mobile width" width="390" height="844">
+          <figcaption>Mobile · about 390 wide</figcaption>
+        </figure>
+      </div>
+      <div class="actions">
+        <a class="primary" href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/samuelmetzger/covenanthymnal/cursor/homepage-design-options-0eff/design-options/option-2.html">Open in browser</a>
+        <a href="option-2.html">Open local HTML</a>
+        <a href="screenshots/option_2_bold_editorial_desktop_full.jpg">Full-page screenshot</a>
+      </div>
     </li>
-    <li>
-      <a class="choice" href="option-3.html">
+    <li class="card">
+      <div class="card-head">
         <span class="n">3</span>
         <span>
           <span class="name">Warm and elegant</span>
           <span class="desc">Ivory, burgundy, and gold, with the main sections set as cards that lift slightly on hover.</span>
         </span>
-      </a>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="screenshots/option_3_warm_elegant_desktop.jpg" alt="Option 3 at desktop width" width="1440" height="900">
+          <figcaption>Desktop · about 1440 wide</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/option_3_warm_elegant_mobile.jpg" alt="Option 3 at mobile width" width="390" height="844">
+          <figcaption>Mobile · about 390 wide</figcaption>
+        </figure>
+      </div>
+      <div class="actions">
+        <a class="primary" href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/samuelmetzger/covenanthymnal/cursor/homepage-design-options-0eff/design-options/option-3.html">Open in browser</a>
+        <a href="option-3.html">Open local HTML</a>
+        <a href="screenshots/option_3_warm_elegant_desktop_full.jpg">Full-page screenshot</a>
+      </div>
     </li>
   </ol>
-  <p class="current"><a href="../preview/index.html">View the current homepage</a></p>
+  <p class="current">Current homepage for comparison: <a href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/samuelmetzger/covenanthymnal/cursor/homepage-design-options-0eff/preview/index.html">open in browser</a> · <a href="../preview/index.html">local</a> · <a href="screenshots/current_homepage_desktop.jpg">desktop screenshot</a></p>
 </main>
 </body>
 </html>
